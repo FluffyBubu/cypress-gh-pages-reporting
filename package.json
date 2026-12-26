@@ -12,11 +12,14 @@
     "report:clean": "rimraf mochawesome-report index.json"
   },
   "devDependencies": {
-    "cypress": "^12.17.1",
-    "cypress-multi-reporters": "^1.6.3",
-    "mochawesome": "^7.1.3",
-    "mochawesome-merge": "^4.3.0",
-    "mochawesome-report-generator": "^6.2.0",
-    "rimraf": "^5.0.1"
+    "cypress": "^16.7.0",
+    "cypress-multi-reporters": "^2.1.0",
+    "mochawesome": "^8.1.1",
+    "mochawesome-merge": "^5.1.1",
+    "mochawesome-report-generator": "^6.3.2",
+    "rimraf": "^6.1.6"
+  },
+  "resolutions": {
+    "mochawesome-merge/glob": "^14.0.6"
   }
 }

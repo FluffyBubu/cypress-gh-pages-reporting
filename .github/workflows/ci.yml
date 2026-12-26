@@ -9,11 +9,14 @@ jobs:
       fail-fast: false
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
 
       - name: Cypress run 🧪
-        uses: cypress-io/github-action@v5
-      - uses: actions/upload-artifact@v3
+        uses: cypress-io/github-action@v7
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: cypress-split-results
@@ -31,15 +34,19 @@ jobs:
       fail-fast: false
     steps:
       - name: Checkout 🛎
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
       - name: Install dependencies 🧪
-        uses: cypress-io/github-action@v5
+        uses: cypress-io/github-action@v7
         with:
           runTests: false
       # https://github.com/actions/download-artifact
-      - uses: actions/download-artifact@v3
+      - uses: actions/download-artifact@v8
         with:
-          path: split-results
+          name: cypress-split-results
+          path: split-results/cypress-split-results
       - name: Display structure of downloaded files
         run: ls -R split-results
 
@@ -63,13 +70,14 @@ jobs:
         run: yarn report:mocha
 
       - uses: JamesIves/github-pages-deploy-action@v4
+        if: github.ref == 'refs/heads/master'
         with:
           branch: gh-pages
           folder: mochawesome-report
           ssh-key: ${{ secrets.DEPLOY_KEY }}
           clean: true
 
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v7
         with:
           name: merged-mochawesome-report
           path: mochawesome-report
