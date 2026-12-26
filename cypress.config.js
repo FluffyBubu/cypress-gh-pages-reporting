@@ -15,6 +15,8 @@ module.exports = defineConfig({
       html: true,
       json: true,
   },
+  // Off by default since Cypress 13; the reports link to these videos
+  video: true,
   e2e: {
     setupNodeEvents(on, config) {
       // implement node event listeners here
