@@ -20,9 +20,12 @@ jobs:
       # by installing dependencies once
       # we cache them
       - name: Checkout 🛎
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
       - name: Install deps 📦
-        uses: cypress-io/github-action@v5
+        uses: cypress-io/github-action@v7
         with:
           runTests: false
 
@@ -34,7 +37,10 @@ jobs:
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
       - name: Checkout 🛎
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
 
       - name: Print GitHub variables 🖨
         run: npx @bahmutov/print-env GITHUB
@@ -43,7 +49,7 @@ jobs:
         run: echo '${{ toJSON(strategy) }}'
 
       - name: Run split Cypress tests 🧪
-        uses: cypress-io/github-action@v5
+        uses: cypress-io/github-action@v7
         env:
           SPLIT: ${{ strategy.job-total }}
           SPLIT_INDEX: ${{ strategy.job-index }}
@@ -51,7 +57,7 @@ jobs:
         with:
           browser: chrome
 
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v7
         with:
           name: cypress-split-results-e2e-${{ strategy.job-index }}
           path: |
@@ -74,13 +80,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
       - name: Install dependencies 🧪
-        uses: cypress-io/github-action@v5
+        uses: cypress-io/github-action@v7
         with:
           runTests: false
       # https://github.com/actions/download-artifact
-      - uses: actions/download-artifact@v3
+      - uses: actions/download-artifact@v8
         # download all test results artifacts from the previous jobs
         # it would be nice to download only the split jobs test artifacts
         # but cannot specify the pattern of the test artifacts yet
@@ -115,7 +124,7 @@ jobs:
             --reportDir mochawesome/results \
             --reportFilename index.html
 
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v7
         with:
           name: merged-mochawesome-report
           path: mochawesome
